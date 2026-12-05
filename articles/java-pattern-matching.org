@@ -1,0 +1,4 @@
+#+TITLE: Java 17以降のパターンマッチングの変遷
+#+GFM_TAGS: java
+#+GFM_CUSTOM_FRONT_MATTER: :emoji 🐙 :type tech :published false
+#+options: toc:nil headline-offset:1
