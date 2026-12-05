@@ -48,6 +48,37 @@ Zenn では表示されませんが、このリポジトリは public なので 
 <!-- NOTE: 残しておきたい考え (公開後も残してよい) -->
 ```
 
+## Org で書く (ox-zenn)
+
+記事は Org でも書けます。
+Emacs の [ox-zenn](https://github.com/conao3/ox-zenn.el) で `.org` から `.md` を書き出します。
+ox-zenn はこのリポジトリでは pin していません。Emacs 側で MELPA からインストールします。
+
+```elisp
+(use-package ox-zenn
+  :ensure t
+  :after ox)
+```
+
+`articles/<slug>.org` を `articles/<slug>.md` の隣に作り、先頭に次の行を書きます。
+
+```org
+#+TITLE: <title>
+#+GFM_TAGS: <topic> <topic>
+#+GFM_CUSTOM_FRONT_MATTER: :emoji <emoji> :type tech :published false
+#+options: toc:nil headline-offset:1
+```
+
+`.org` を開いて `C-c C-e z z` を押すと、隣の `.md` が書き出されます。
+編集するのは `.org` で、`.org` と `.md` を一緒にコミットします。
+
+参考:
+
+- [docs/drafts.md の「Org で書く記事」](docs/drafts.md#org-で書く記事): このリポジトリでの決まりと、これまでに見つかった癖
+- [ox-zenn の README](https://github.com/conao3/ox-zenn.el): 書き出しのコマンドと設定
+- [ox-zenn の使い方 (作者の記事)](https://zenn.dev/conao3/articles/ox-zenn-usage): メッセージ、details、埋め込みなどの書き方。インストール手順の CELPA は古く、今は MELPA から入れる
+- [Zenn の Markdown 記法](https://zenn.dev/zenn/articles/markdown-guide): 書き出し先の記法
+
 ## Lint
 
 lint は公開済みのファイルだけを対象にします。
