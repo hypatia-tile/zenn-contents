@@ -1,0 +1,4 @@
+#+TITLE: Org-modeの基本
+#+GFM_TAGS: emacs org-mode
+#+GFM_CUSTOM_FRONT_MATTER: :emoji 👏 :type tech :published false
+#+options: toc:nil headline-offset:1
