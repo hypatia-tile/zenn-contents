@@ -41,6 +41,31 @@ zenn new:article --slug <slug> --title "<title>" --type tech --emoji "<emoji>"
 - `--title` を省略すると空文字。
 - `topics` を付けるフラグはない。作ったあと frontmatter の `topics` に書く。
 
+#### Org で書く記事
+
+Org で書く記事は、`articles/<slug>.org` を `articles/<slug>.md` の隣に置き、両方をコミットする。`.org` を編集し、Zenn は `.md` を読む。`zenn` は `.org` を無視する。
+
+`.md` は Emacs の ox-zenn で書き出す。`.org` を開いて `C-c C-e z z` を押すと、同じ名前の `.md` が隣にできる。`.md` を直接編集しても、次に書き出したときに上書きされる。
+
+frontmatter は `.org` の先頭の行から作られる。`#+options:` の行で、目次を付けないこと (Zenn は横に目次を出す) と、`*` を `##` から始めることを指定する。
+
+```org
+#+TITLE: <title>
+#+GFM_TAGS: <topic> <topic>
+#+GFM_CUSTOM_FRONT_MATTER: :emoji <emoji> :type tech :published false
+#+options: toc:nil headline-offset:1
+```
+
+自分へのメモは `#+html:` の行に書く。`.md` には HTML コメントとして出るので、公開前の TODO/Q の検査に掛かる。Org の普通のコメント (`# ...`) は書き出されない。
+
+```org
+#+html: <!-- TODO: まだ書いていないこと -->
+```
+
+`=code=` のようなインラインの記法は、直前が `。` などの全角文字だと記法として認識されない。前に空白を入れる。
+
+ox-zenn の書き出しは、`:::` のブロックやリンクカードのあとに空行を 2 つ続けることがある。下書きのあいだは lint に掛からない。公開するときに `markdownlint-cli2` の MD012 で落ちる。
+
 ### 本
 
 ```sh
