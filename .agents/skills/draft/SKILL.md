@@ -36,6 +36,10 @@ backlog of topics on your own.
   - An article (`articles/<slug>.md`) is for material the owner judges a
     suitable article: relatively narrow and deep. Publishing depends on
     quality, and is the owner's edit of that file's frontmatter.
+    An article written in Org has `articles/<slug>.org` beside it: that is the
+    file the owner edits (frontmatter as `#+` keywords, notes as
+    `#+html: <!-- TODO: ... -->`), and the `.md` is its ox-zenn export, committed
+    with it in the same topic commit (`docs/drafts.md`).
   - A large topic that will not come together as a scratch note gets its own
     book (`books/<slug>/`) or article. Publishing likewise depends on quality.
   - Until something is published, its title may change. Filename prefixes are
